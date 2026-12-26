@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>X Growth</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Jost:wght@300;400&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#050506;--ink:#f3f2f5;--dim:#a3a0aa;--pink:#ff6fb1;--edge:rgba(255,255,255,.1);--lift:rgba(255,255,255,.07)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(60vw 45vh at 85% 8%,rgba(255,255,255,.10),transparent 70%),radial-gradient(50vw 50vh at 5% 95%,rgba(255,255,255,.07),transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:14px/1.45 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+#dots{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;min-height:36px;padding:0 12px}
+a{color:inherit;text-underline-offset:3px}
+p,h1,h2,h3{margin:0;font-weight:400}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.wrap{max-width:1180px;margin:auto;padding:16px 16px 48px}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--edge);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-bottom:14px}
+h1{font:300 30px/1.1 Jost,sans-serif;text-shadow:0 0 22px rgba(255,255,255,.6),0 0 60px rgba(255,255,255,.35)}
+nav{display:flex;gap:4px}
+nav button,.chips button{border-radius:99px;color:var(--dim)}
+nav button[aria-selected=true],.chips button[aria-pressed=true]{background:var(--lift);color:var(--ink);box-shadow:inset 0 0 0 1px var(--edge)}
+#when{color:var(--dim);font-size:13px;margin-left:auto}
+#out{color:var(--dim);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:14px}
+.kpis>div{padding:12px 18px}
+.kpis>div+div{border-left:1px solid var(--edge)}
+.kpis b{display:block;font:300 26px/1.2 Jost,sans-serif;text-shadow:0 0 18px rgba(255,255,255,.5)}
+.kpis span{color:var(--dim);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;padding:10px 12px;border-bottom:1px solid var(--edge)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px;align-items:start}
+.two.res{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+#side{position:sticky;top:14px;max-height:calc(100dvh - 28px);overflow:auto;padding:16px}
+.lead{padding:12px 16px;color:var(--dim);border-bottom:1px solid var(--edge);max-width:75ch}
+.lead b{color:var(--ink);font-weight:500}
+h2{padding:16px 16px 6px;font-size:14px;font-weight:600}
+h2 small{color:var(--dim);font-weight:400;font-size:13px;margin-left:8px}
+.row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:8px 16px;min-height:56px}
+.row:hover{background:rgba(255,255,255,.04)}
+.row[aria-current=true]{background:var(--lift)}
+.row.top{box-shadow:inset 3px 0 0 var(--pink)}
+.th{width:40px;height:40px;border-radius:9px;object-fit:cover;background:rgba(255,255,255,.07);display:block}
+.row b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row small{display:block;color:var(--dim);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.end{text-align:right;font-size:13px;color:var(--dim);white-space:nowrap}
+.end b{font:300 20px/1.1 Jost,sans-serif;color:var(--ink);text-shadow:0 0 14px rgba(255,255,255,.55)}
+.ready{color:#fff;text-shadow:0 0 12px rgba(255,255,255,.8)}
+.hot{color:var(--pink);text-shadow:0 0 12px rgba(255,111,177,.6)}
+.det h3{font-size:18px;line-height:1.25;font-weight:500;margin:0 0 4px}
+.det .meta{color:var(--dim);font-size:13px;margin-bottom:12px}
+.det video,.det>img{display:block;max-width:100%;max-height:340px;margin:0 auto 14px;border-radius:12px;background:#000}
+.lab{display:block;color:var(--dim);font-size:13px;margin:14px 0 4px}
+.draft{white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(0,0,0,.35);border:1px solid var(--edge);border-radius:12px;padding:12px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts button,.acts a{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:99px;background:var(--lift);box-shadow:inset 0 0 0 1px var(--edge);text-decoration:none;font-weight:500}
+.acts .go{background:var(--pink);color:#1b0510;box-shadow:0 0 24px rgba(255,111,177,.35)}
+input{width:100%;background:rgba(0,0,0,.4);border:1px solid var(--edge);border-radius:10px;padding:8px 10px;min-height:38px}
+details{margin-top:14px}summary{cursor:pointer;min-height:32px}
+details pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 "Hanken Grotesk",sans-serif;max-height:320px;overflow:auto;background:rgba(0,0,0,.35);border-radius:12px;padding:12px;margin:6px 0 0}
+.nums{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px;color:var(--dim);font-size:13px}
+.nums b{color:var(--ink);font-weight:500;font-size:14px}
+#back{display:none}
+#msg{padding:24px 0;color:var(--dim)}
+.ic span{display:inline-flex;align-items:center;gap:5px}
+.ic svg{width:15px;height:15px;flex:none;fill:none;stroke:var(--dim);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.goal{padding:0}
+.bar{position:relative;height:10px;border-radius:99px;background:rgba(255,255,255,.12);margin:30px 0 14px}
+.bar .fill{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--pink);box-shadow:0 0 18px rgba(255,111,177,.5)}
+.bar .fill2{position:absolute;top:0;bottom:0;border-radius:0 99px 99px 0;background:linear-gradient(90deg,rgba(255,196,160,.95),rgba(255,226,208,.8));box-shadow:0 0 14px rgba(255,190,150,.35)}
+.trio .o b::before,.trio .c b::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle;background:var(--pink)}.trio .c b::before{background:rgb(255,205,175)}
+.bar .mk{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:#fff;border-radius:2px}
+.bar .mk span{position:absolute;bottom:100%;left:0;margin-bottom:3px;font-size:12px;color:var(--dim);white-space:nowrap;transform:translateX(-50%)}
+.bar .mk.r span{transform:translateX(-100%)}.bar .mk.l span{transform:none}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.trio b{font:300 22px Jost,sans-serif;display:block}.trio span,.next{color:var(--dim);font-size:13px}
+.next{margin-top:10px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;padding:4px 12px 14px;border-bottom:1px solid var(--edge)}
+.tip{display:block;text-align:left;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--edge)}
+.tip:hover{background:var(--lift)}
+.tip .lab{margin:0 0 6px;color:var(--pink)}
+.who{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center}
+.who b,.who small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who b{font-weight:500}.who small{color:var(--dim);font-size:13px}
+.tip p{margin-top:8px;font-size:13px;color:var(--dim);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:8px 12px 14px}
+.card{display:block;text-align:left;padding:10px 0;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--edge);overflow:hidden}
+.card:hover{background:var(--lift)}
+.card.top{box-shadow:inset 0 0 0 1px var(--pink),0 0 22px rgba(255,111,177,.18)}
+.pic{display:block;position:relative;aspect-ratio:1;background:rgba(255,255,255,.06);margin:0 12px 8px;border-radius:12px;overflow:hidden;border:1px solid var(--edge)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic em{position:absolute;left:8px;top:8px;font-style:normal;font-size:12px;padding:2px 9px;border-radius:99px;background:rgba(0,0,0,.72)}
+.card p{margin:2px 12px 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .nums{padding:0 12px;margin:0;gap:2px 12px}
+.xh{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:10px}
+.xa{width:44px;height:44px;border-radius:50%;object-fit:cover;background:rgba(255,255,255,.1);display:block}
+.xh b{display:block;font-weight:600;font-size:15px}.xh small{color:var(--dim);font-size:14px}
+.cards .xh{grid-template-columns:32px minmax(0,1fr);gap:8px;margin:0 12px 6px}
+.cards .xa{width:32px;height:32px}
+.cards .xh b,.cards .xh small{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.45;margin-bottom:12px}
+.xd{color:var(--dim);font-size:14px;padding:10px 0;border-bottom:1px solid var(--edge)}
+.xs{display:flex;flex-wrap:wrap;gap:6px 20px;padding:10px 0;border-bottom:1px solid var(--edge);margin-bottom:12px;color:var(--dim);font-size:14px}.xs b{color:var(--ink);font-weight:600}
+.sec{font-size:14px;font-weight:600;margin:22px 0 8px}.sec:first-child{margin-top:0}
+.mini,.rem{width:calc(100% + 16px);margin:0 -8px;padding:6px 8px;border-radius:10px;text-align:left}
+.mini{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center}
+.rem{display:block;color:var(--dim);font-size:13px;line-height:1.4}
+.mini:hover,.rem:hover{background:rgba(255,255,255,.05)}
+.mini b,.mini small,.rem b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini b,.rem b{font-weight:500;color:var(--ink);font-size:14px}.mini small{color:var(--dim);font-size:13px}
+#dlg{padding:0;border:1px solid var(--edge);border-radius:18px;background:#111114;color:var(--ink);width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 30px 80px rgba(0,0,0,.7)}
+#dlg::backdrop{background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#dlg .in{padding:16px}
+#dlg-x{float:right;margin:-6px -8px 0 8px;color:var(--dim)}
+#dlg-body video,#dlg-body>img{max-height:min(60dvh,560px);margin:0 0 4px;border:1px solid var(--edge);border-radius:16px}
+#gate{max-width:360px;margin:18vh auto 0;padding:22px;display:grid;gap:12px}
+#gate h2{padding:0;font:300 24px Jost,sans-serif}
+#gate label{display:flex;gap:8px;align-items:center;color:var(--dim);font-size:13px}
+#gate label input{width:auto;min-height:0}
+#gate button{min-height:42px;border-radius:99px;background:var(--pink);color:#1b0510;font-weight:600}
+#gate p{color:var(--pink);min-height:1.4em;font-size:13px}
+/* v2 look: gradient backdrop with grain, deeper glass, tighter type */
+:root{--edge:rgba(255,255,255,.09);--lift:rgba(255,255,255,.09);--glass:rgba(20,18,24,.44)}
+*{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
+::selection{background:rgba(255,111,177,.35)}
+body{font-size:13.5px;background:#000;font-variant-numeric:tabular-nums}
+body::before,body::after{content:none}
+@keyframes drift{to{transform:translate3d(3%,-2%,0) rotate(5deg) scale(1.07)}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+#dots{opacity:1}
+.glass,header{background:linear-gradient(155deg,rgba(255,255,255,.11),rgba(255,255,255,.03) 40%,rgba(8,7,11,.28)),var(--glass);-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);border:0;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.17),inset 0 0 0 1px rgba(255,255,255,.07),0 20px 50px -22px rgba(0,0,0,.75)}
+.wrap{max-width:1200px;padding:10px 16px 40px}
+header{position:sticky;top:8px;z-index:5;border-radius:99px;padding:5px 8px 5px 16px;margin-bottom:12px;gap:6px 16px}
+h1{font-size:20px;text-shadow:0 0 18px rgba(255,255,255,.45)}
+nav{background:rgba(0,0,0,.28);border-radius:99px;padding:3px;box-shadow:inset 0 0 0 1px var(--edge)}
+button{transition:background .15s,color .15s,transform .2s,box-shadow .2s}
+nav button,.chips button{min-height:30px;padding:0 13px;font-size:13px}
+nav button[aria-selected=true],.chips button[aria-pressed=true]{background:rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 2px 10px rgba(0,0,0,.3)}
+#when,#out{font-size:12px}
+.kpis{margin-bottom:12px}.kpis>div{padding:10px 16px}.kpis b{font-size:20px}.kpis span{font-size:12px}
+.two{gap:12px}
+#side{top:62px;max-height:calc(100dvh - 74px);padding:14px}
+h2{padding:14px 16px 6px;font-size:13px}h2 small{font-size:12px}
+.row{min-height:50px;padding:6px 16px}.end b{font-size:17px}
+.cards{gap:12px;padding:10px 14px 16px}
+.card{position:relative;background:rgba(255,255,255,.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 0 0 1px rgba(255,255,255,.07)}
+.card:hover{transform:translateY(-2px);background:rgba(255,255,255,.09)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(200px circle at var(--mx,50%) var(--my,0%),rgba(255,111,177,.20),transparent 70%)}
+.card:hover::after{opacity:1}
+.card p{font-size:13px}.pic{border-radius:10px}
+.trio b{font-size:18px}.xt{font-size:14px}.xh b{font-size:14px}.xh small{font-size:13px}
+.tip{background:rgba(255,255,255,.05)}
+#dlg{background:linear-gradient(155deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 40%),rgba(16,14,20,.78);-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.08),0 30px 90px rgba(0,0,0,.7)}
+#gate{border-radius:20px}
+.cq{display:block;margin:0 12px 6px;color:var(--pink);font-size:12px}.cq.dim{color:var(--dim)}
+.kpis{grid-template-columns:repeat(6,1fr)}.kpis>div{padding:10px 14px}
+.ic{flex-wrap:wrap}.card .nums{gap:4px 10px}
+.sep{width:1px;background:var(--edge);margin:5px 6px}
+.chips .cta{margin-left:auto;background:var(--pink);color:#1b0510;font-weight:600}
+.lead2{color:var(--dim);font-size:13px;align-self:center;padding:0 6px}
+.chips .key{width:230px;min-height:30px;font-size:13px;border-radius:99px;padding:4px 12px}
+.two.wide{grid-template-columns:1fr}.wide #side{display:none}
+.kan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px 14px 16px}
+.kcol{border-radius:14px;background:rgba(0,0,0,.2);box-shadow:inset 0 0 0 1px var(--edge);padding:2px 10px 10px;min-height:180px}
+.kcol.over{box-shadow:inset 0 0 0 1px var(--pink)}
+.kcol h2{padding:10px 4px 8px}
+.kcard{border-radius:12px;background:rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px var(--edge);padding:10px;margin-bottom:8px;cursor:grab}
+.kcard p{font-size:13px;margin:8px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kcard input{min-height:32px;font-size:13px}
+.kacts{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.kacts button{min-height:28px;padding:0 10px;border-radius:99px;font-size:12px;background:var(--lift);color:var(--dim)}
+.spark svg{display:block;width:100%;height:44px}.spark polyline{fill:none;stroke:var(--pink);stroke-width:1.5;vector-effect:non-scaling-stroke}
+button.crow{width:100%;text-align:left;border-radius:0;padding:9px 0}button.crow:hover{background:rgba(255,255,255,.04)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:.25s;padding:9px 16px;border-radius:99px;background:rgba(20,18,24,.94);box-shadow:inset 0 0 0 1px var(--edge),0 10px 30px rgba(0,0,0,.5);z-index:50;font-size:13px}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.kpis>div:nth-child(4){border-left:0}.kpis>div:nth-child(n+4){border-top:1px solid var(--edge)}}
+.crow{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--edge)}
+.crow .xa{width:32px;height:32px}
+.crow>span>b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow small{color:var(--dim);font-size:12px}
+.cq-list{margin-top:18px}
+.row.glow{background:linear-gradient(90deg,rgba(255,111,177,.16),rgba(255,111,177,.03) 55%,transparent);box-shadow:inset 3px 0 0 var(--pink),0 0 24px -8px rgba(255,111,177,.45)}
+.row.rise{box-shadow:inset 3px 0 0 rgba(255,255,255,.5)}
+.card.glow{box-shadow:inset 0 0 0 1px var(--pink),0 0 28px -4px rgba(255,111,177,.4)}
+@media(max-width:820px){
+ .two{display:block}.two.res{display:flex;flex-direction:column;align-items:stretch}.res #side{display:block;order:-1;margin-bottom:14px}
+ .kpis{grid-template-columns:1fr 1fr}.kpis>div{padding:10px 14px}.kpis>div:nth-child(3){border-left:0}.kpis>div:nth-child(n+3){border-top:1px solid var(--edge)}
+ #side{display:none;position:static;max-height:none}
+ .open #side{display:block}.open #list,.open .kpis{display:none}
+ #back{display:inline-flex;align-items:center;margin:0 0 8px -12px;color:var(--dim)}
+ button{min-height:44px}.acts button,.acts a,input{min-height:44px}input{font-size:16px}
+ #when{margin-left:0;width:100%}
+ header{position:static;border-radius:16px;padding:8px 12px}.kpis>div:nth-child(odd){border-left:0}.kan{grid-template-columns:1fr}#side{top:auto}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<canvas id="dots" aria-hidden="true"></canvas>
+<form id="gate" class="glass" hidden>
+<h2>X Growth</h2>
+<input id="pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required>
+<label><input id="keep" type="checkbox" checked> Stay signed in on this device</label>
+<button type="submit">Open</button>
+<p id="gate-msg" role="status"></p>
+</form>
+<div class="wrap" id="wrap" hidden>
+<header><h1>X Growth</h1>
+<nav role="tablist" aria-label="Views"><button role="tab" data-v="results">Results</button><button role="tab" data-v="today">Schedule</button><button role="tab" data-v="radar">Radar</button><button role="tab" data-v="backlog">Backlog</button></nav>
+<span id="when"></span><button type="button" id="out">Sign out</button></header>
+<div class="kpis glass" id="kpis"></div>
+<main class="two" id="main">
+<div class="glass" id="list">
+<div class="chips" id="chips"></div>
+<div id="rows"></div></div>
+<aside class="glass det" id="side" aria-label="Details"></aside>
+</main></div>
+<div id="toast" role="status"></div>
+<dialog id="dlg" aria-label="Post"><div class="in"><button type="button" id="dlg-x">Close</button><div id="dlg-body" class="det"></div></div></dialog>
+<script type="module">
+const $=i=>document.getElementById(i);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const add=(p,...c)=>{p.append(...c.filter(Boolean));return p};
+const btn=(t,c,f)=>{const b=el('button',c,t);b.type='button';b.onclick=f;return b};
+const out=(t,h)=>{const a=el('a','',t);a.href=h;a.target='_blank';a.rel='noopener';return a};
+const big=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?Math.round(n/1e3)+'K':n>=1e3?(n/1e3).toFixed(1)+'K':String(Math.round(n));
+const pct=n=>n.toFixed(2)+'%';
+const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const today=()=>iso(new Date()),noon=s=>new Date(s+'T12:00'),gap=s=>Math.round((noon(s)-noon(today()))/864e5);
+const ago=s=>{const h=(Date.now()-Date.parse(s))/36e5;return h<1?Math.max(1,Math.round(h*60))+'m ago':h<48?Math.round(h)+'h ago':Math.round(h/24)+'d ago'};
+const xurl=p=>'https://x.com/'+encodeURIComponent(p.handle)+'/status/'+encodeURIComponent(p.id);
+const STAGES={idea:'To make',making:'Making',approval:'Ready',posted:'Posted'};
+const GOALS=[['Jan','2027-01',760e3],['Feb','2027-02',1.7e6],['Mar','2027-03',3e6]];
+let posts={},nums={posts:{}},ideas=[],launches=[],view='results',sel=null,pick='all',topic='all',sort='reco',late=false,mode='grid',who='all',rsort='new',ready=false;
+
+function stat(id){
+  const h=nums.posts[id],p=posts[id];if(!h?.length||!p)return null;
+  const a=h[h.length-1],T=r=>Date.parse(r[0]),age=Math.max((T(a)-Date.parse(p.created))/36e5,.2);
+  const prev=[...h].reverse().find(r=>T(a)-T(r)>=30e5),v=a[1]||0;
+  const rate=prev?Math.max(0,(v-prev[1])/((T(a)-T(prev))/36e5)):v/age;
+  const times=v/(p.usual||p.followers||1e9),like=v?100*a[2]/v:0,save=v?100*a[3]/v:0;
+  return{views:v,like,save,replies:a[5]||0,rate,now:!!prev,times,score:Math.sqrt(Math.min(times,50))*(save+like/4)*(p.planted?.2:1)};
+}
+const thumb=src=>{if(!src)return el('span','th');const i=el('img','th');i.src=src;i.alt='';i.loading='lazy';return i};
+const face=p=>{if(!p.avatar)return el('span','xa');const i=el('img','xa');i.src=p.avatar;i.alt='';i.loading='lazy';i.onerror=()=>i.replaceWith(el('span','xa'));return i};
+const lname=id=>launches.find(l=>l.id===id)?.name||'';
+const go=(v,id)=>{location.hash=id?v+'/'+id:v};
+function copy(text,label){const b=btn(label,'go',async()=>{try{await navigator.clipboard.writeText(text);b.textContent='Copied'}catch{b.textContent='Select the text to copy'}setTimeout(()=>b.textContent=label,1800)});return b}
+// video plays straight from X; if X refuses, fall back to the thumbnail and a link
+function video(p,id){
+  const still=()=>{if(!p.thumb)return null;const i=el('img');i.src=p.thumb;i.alt='';return i};
+  if(!p.video_url)return still();
+  const e=el('video');e.src=p.video_url;if(p.thumb)e.poster=p.thumb;e.controls=true;e.loop=true;e.playsInline=true;e.preload='metadata';if(p.w)e.style.aspectRatio=p.w+'/'+p.h;
+  e.onerror=()=>{const f=document.createDocumentFragment(),n=el('p','meta');n.append('The video would not play here. ',out('Watch it on X',xurl({...p,id})));add(f,still(),n);e.replaceWith(f)};
+  return e}
+function row(v,id,pic,title,sub,end){
+  const b=btn('','row',()=>go(v,id));b.dataset.id=id;b.setAttribute('aria-current',sel===id);
+  return add(b,thumb(pic),add(el('span'),el('b','',title),el('small','',sub)),end)}
+const head=(t,s)=>{const h=el('h2','',t);if(s)h.append(el('small','',s));return h};
+const ttl=id=>{const p=posts[id];return((p.text||'').split('\n')[0]||p.article||'').slice(0,70)};
+
+function postRow(id){const p=posts[id],s=stat(id);
+  return row('radar',id,p.thumb,ttl(id),`@${p.handle} · ${big(p.followers||0)} followers · ${big(s.views)} views · ${pct(s.save)} saved`,
+    add(el('span','end'),el('b','',(s.times>=10?Math.round(s.times):s.times.toFixed(1))+'x'),el('div','',p.vote==='yes'?'More like this':p.vote==='no'?'Not for us':p.planted?'Planted':ago(p.created))))}
+
+// Schedule
+const when=d=>{const g=gap(d.day);return d.stage==='posted'?'Posted':d.hold?'On release':g<=0?'Today':g===1?'Tomorrow':'Later'};
+function tips(R){
+  const ids=Object.keys(posts).filter(i=>!posts[i].ours&&posts[i].vote!=='no'&&!posts[i].planted&&stat(i));if(!ids.length)return;
+  const used=new Set,top=f=>{const i=ids.filter(i=>!used.has(i)).sort(f)[0];if(i)used.add(i);return i};
+  const P=[['Fastest right now',top((a,b)=>stat(b).rate-stat(a).rate)],['Best for their size',top((a,b)=>stat(b).score-stat(a).score)],['Newest outlier',top((a,b)=>(stat(b).times>=2)-(stat(a).times>=2)||posts[b].created.localeCompare(posts[a].created))]];
+  const g=el('div','tips');
+  for(const[t,id]of P){if(!id)continue;const p=posts[id],s=stat(id),b=btn('','tip',()=>go('radar',id)),x=p.version||p.take;
+    add(b,el('span','lab',t),add(el('span','who'),thumb(p.thumb),add(el('span'),el('b','','@'+p.handle),el('small','',`${big(s.views)} views · ${big(s.rate)}/h · ${ago(p.created)}`))),x?el('p','',x):null);g.append(b)}
+  R.append(head('Suggested','others doing well right now'),g);
+}
+function listToday(R){
+  const L=launches.find(l=>l.id===pick),all=ideas.filter(d=>d.stage!=='skipped'&&!d.off&&(pick==='all'||d.launch===pick));
+  if(L){const p=el('p','lead');p.append(L.lesson||L.note||'No notes yet.');R.append(p)}
+  if(pick==='all')tips(R);
+  const G={};all.forEach(d=>(G[when(d)]??=[]).push(d));
+  for(const k of['Today','On release','Tomorrow','Later','Posted']){
+    const g=G[k];if(!g)continue;
+    g.sort((a,b)=>a.day.localeCompare(b.day)||(a.time||'99').localeCompare(b.time||'99'));
+    if(k==='Posted'&&pick==='all'&&!late){R.append(add(el('div','chips'),btn(`Show ${g.length} posted`,'',()=>{late=true;draw()})));continue}
+    R.append(head(k,k==='On release'?'Post these as soon as it is live':''));
+    for(const d of g)R.append(row('today',d.id,posts[d.from]?.thumb,d.question,[d.account,lname(d.launch),k==='Later'?noon(d.day).toLocaleDateString([],{day:'numeric',month:'short'}):''].filter(Boolean).join(' · '),
+        add(el('span','end'),el('b','',d.time||''),el('div',d.stage==='approval'?'ready':'',STAGES[d.stage]||'To make'))))}
+  if(L){const T=L.topics||[],ids=Object.keys(posts).filter(i=>!posts[i].ours&&T.includes(posts[i].topic)&&stat(i)).sort((a,b)=>stat(b).score-stat(a).score).slice(0,8);
+    if(ids.length)R.append(head('What others are posting','best for their size first'),...ids.map(i=>postRow(i)))}
+  if(!all.length)R.append(el('p','lead','Nothing planned yet. Tell Claude "ideas for '+(L?.name||'this')+'".'));
+}
+function sideIdea(S,d){
+  const src=posts[d.from];
+  add(S,el('h3','',d.question),el('p','meta',[d.account,when(d),d.time,lname(d.launch),STAGES[d.stage]].filter(Boolean).join(' · ')));
+  if(d.draft)add(S,el('div','draft',d.draft),add(el('div','acts'),copy(d.draft,'Copy text'),out('Open X','https://x.com/compose/post')));
+  if(d.why)add(S,el('span','lab','Why'),el('p','',d.why));
+  if(d.check)add(S,el('span','lab','Before you post'),el('p','',d.check));
+  if(src){const s=stat(d.from);add(S,el('span','lab','Based on'));const p=el('p');p.append(out('@'+src.handle,xurl({...src,id:d.from})),s?` · ${big(src.followers||0)} followers, ${big(s.views)} views`:'');S.append(p)}
+  if(d.file)add(S,el('span','lab','File'),el('p','',d.file));
+  if(d.prompt){const x=el('details');add(x,el('summary','','Prompt'),el('pre','',d.prompt),add(el('div','acts'),copy(d.prompt,'Copy prompt')));S.append(x)}
+}
+
+// Radar
+// Recommended: how much we should copy it now. Beats their usual size, still gaining, recent, on a topic we are launching,
+// saved a lot; less if planted, zero if voted "Not for us".
+function reco(id){const p=posts[id],s=stat(id),age=(Date.now()-Date.parse(p.created))/36e5,
+  T=new Set(launches.filter(l=>l.active).flatMap(l=>[l.name,...(l.topics||[])]).map(x=>String(x).toLowerCase())),
+  fit=T.has(String(p.topic||'').toLowerCase())?1.5:1,fresh=age<24?1.5:age<48?1.3:age<96?1:.6,
+  vel=1+Math.min(s.rate/Math.max(p.followers||0,500),2);
+  return p.vote==='no'?0:s.score*fit*fresh*vel*(p.vote==='yes'?1.4:1)}
+function rtags(ids){const r={},S=ids.map(i=>[i,reco(i)]).sort((a,b)=>b[1]-a[1]),n=Math.max(1,Math.round(ids.length*.15)),top=new Set(S.slice(0,n).map(x=>x[0]));
+  const rates=ids.map(i=>stat(i).rate).sort((a,b)=>b-a),cut=rates[Math.floor(rates.length*.25)]||Infinity;
+  for(const i of ids){const age=(Date.now()-Date.parse(posts[i].created))/36e5;r[i]=top.has(i)?['Copy this','hot']:age<48&&stat(i).rate>=cut?['Rising','ready']:['','']}return r}
+function listRadar(R){
+  const ids=Object.keys(posts).filter(id=>!posts[id].ours&&stat(id)&&(big5||(posts[id].followers||0)<=25e3)&&(topic==='all'||posts[id].topic===topic));
+  const f=sort==='reco'?reco:sort==='new'?null:i=>stat(i)[sort];
+  ids.sort((a,b)=>(posts[a].vote==='no')-(posts[b].vote==='no')||(f?f(b)-f(a):posts[b].created.localeCompare(posts[a].created)));
+  const T=rtags(ids),c=el('div','chips');for(const[k,n]of[['reco','Recommended'],['score','Best for their size'],['rate','Views per hour'],['save','Most saved'],['new','Newest']]){const b=btn(n,'',()=>{sort=k;draw()});b.setAttribute('aria-pressed',sort===k);c.append(b)}
+  const bb=btn('Big accounts too','',()=>{big5=!big5;draw()});bb.setAttribute('aria-pressed',big5);bb.style.marginLeft='auto';c.append(bb,el('span','sep'));
+  for(const[k,n]of[['grid','Grid'],['list','List']]){const b=btn(n,'',()=>{mode=k;draw()});b.setAttribute('aria-pressed',mode===k);c.append(b)}
+  R.append(c,el('p','lead','Pink = copy this: beating their usual size, still gaining, recent, and on a topic we are launching. Rising = young and fast. The number is how many times bigger the post got than their following or usual post.'));
+  if(!ids.length){R.append(el('p','lead','Nothing in this topic yet.'));return}
+  if(mode==='grid'){const g=el('div','cards');for(const id of ids)g.append(rcard(info(id,'our'),T[id],'radar'));R.append(g);return}
+  for(const id of ids){const r=postRow(id);if(T[id][1]==='hot')r.classList.add('top','glow');else if(T[id][0])r.classList.add('rise');if(T[id][0]){const e=r.querySelector('.end div');e.textContent=T[id][0];e.className=T[id][1]}R.append(r)}
+}
+let big5=false,cposts={};
+function sidePost(S,id){
+  const p=posts[id],s=stat(id),m=el('p','meta');m.append(out('@'+p.handle,xurl({...p,id})),` · ${big(p.followers||0)} followers · ${ago(p.created)}`);
+  add(S,el('h3','',p.name),m,video(p,id));
+  if(s){const n=el('div','nums');for(const[k,v]of[['views',big(s.views)],[s.now?'views an hour now':'views an hour so far',big(s.rate)],['liked',pct(s.like)],['saved',pct(s.save)],['replies',s.replies]])n.append(add(el('span'),el('b','',String(v)),' '+k));S.append(n)}
+  if(p.planted)add(S,el('span','lab','Careful'),el('p','',p.planted));
+  if(p.version)add(S,el('span','lab','Our version'),el('p','',p.version));
+  if(p.why)add(S,el('span','lab','Why it worked'),el('p','',p.why));
+  if(p.vote||p.note)add(S,el('span','lab','Your call'),el('p','',[p.vote==='yes'?'More like this':p.vote==='no'?'Not for us':'',p.note].filter(Boolean).join('. ')));
+  S.append(add(el('div','acts'),moreBtn(id,'our')));
+  if(p.text){const x=el('details');add(x,el('summary','','Their post'),el('pre','',p.text));S.append(x)}
+}
+
+// Results
+const mine=()=>Object.keys(posts).filter(id=>posts[id].ours&&stat(id)).sort((a,b)=>posts[b].created.localeCompare(posts[a].created));
+function goalBar(){
+  const mon=today().slice(0,7),M=mine(),sum=k=>M.filter(i=>iso(new Date(posts[i].created)).slice(0,7)===k).reduce((n,i)=>n+stat(i).views,0);
+  const g=GOALS.find(x=>x[1]>=mon)||GOALS[GOALS.length-1],cur=sum(mon),d=new Date(),pm=iso(new Date(d.getFullYear(),d.getMonth()-1,1)).slice(0,7);
+  const cr=tot(CP().filter(p=>(p.created||'').slice(0,7)===mon));
+  const first=mon<GOALS[0][1],prev=first?115e3:sum(pm)||115e3,top=Math.max(g[2],cur+cr.v,prev),at=v=>(100*v/top).toFixed(1)+'%';
+  const pace=cur/d.getDate()*new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),after=GOALS.filter(x=>x[1]>g[1]).map(x=>x[0]+' '+big(x[2])).join(', ');
+  const mk=(v,t)=>{const m=el('div','mk'+(v/top>.85?' r':v/top<.2?' l':''));m.style.left=at(v);m.append(el('span','',t+' '+big(v)));return m};
+  const fill=el('div','fill'),fill2=el('div','fill2');fill.style.width=at(cur);fill2.style.left=at(cur);fill2.style.width=at(cr.v);
+  if(cr.v)fill.style.borderRadius='99px 0 0 99px';
+  return add(el('div','goal'),add(el('div','bar'),fill,cr.v?fill2:null,mk(prev,first?'Starting point':'Last month'),mk(g[2],g[0]+' target')),
+    add(el('div','trio'),add(el('div','o'),el('b','',big(cur)),el('span','',`ours, ${Math.round(100*cur/g[2])}% of target`)),
+      add(el('div','c'),el('b','',big(cr.v)),el('span','',`creators, ${cr.n} paid posts`)),
+      add(el('div'),el('b','',big(cur+cr.v)),el('span','',`combined, ${Math.round(100*(cur+cr.v)/g[2])}% of target`))),
+    el('p','next',`Our own views end the month at ${big(pace)} at this pace, ${big(Math.max(0,g[2]-cur))} short of the target.`+(after?' Then '+after+'.':'')))}
+function marks(){
+  const M=mine(),avg=i=>stat(i).views/Math.max((Date.now()-Date.parse(posts[i].created))/36e5,1),mid=a=>{const s=[...a].sort((x,y)=>x-y);return s[s.length>>1]||0},best=Math.max(0,...M.map(i=>stat(i).save)),o={};
+  for(const id of M){const h=posts[id].handle,own=M.filter(i=>posts[i].handle===h),b=mid((own.length>=3?own:M).map(avg))||1,s=stat(id),a=avg(id);
+    o[id]={x:a/b,tag:a>=1.5*b?['Standout','hot']:s.now&&s.rate>=.8*a?['Growing','ready']:s.save===best&&best>0?['Most saved','ready']:a<.5*b?['Quiet','']:['','']}}
+  return o}
+const ICON={v:'<svg viewBox="0 0 24 24"><path d="M5 20v-9M12 20V4M19 20v-7"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>',s:'<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',l:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',c:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>'};
+const ttl2=p=>((p.text||'').split('\n')[0]||p.article||'').slice(0,90);
+function info(id,kind){
+  if(kind==='our'){const p=posts[id],s=stat(id),h=nums.posts[id],a=h[h.length-1];return{id,kind,p,views:s.views,rate:s.rate,save:s.save,likes:a[2]||0,replies:a[5]||0,reposts:a[4]||0,created:p.created,thumb:p.thumb}}
+  const p=cposts[id],age=Math.max((Date.now()-Date.parse(p.created))/36e5,1),v=p.views||0;return{id,kind,p,views:v,rate:v/age,save:v?100*(p.saves||0)/v:0,likes:p.likes||0,replies:p.replies||0,reposts:p.reposts||0,created:p.created,thumb:p.thumb}}
+function entries(){
+  const L=[];
+  if(who!=='creators')for(const id of mine())if(who==='all'||who==='every'||posts[id].handle===who)L.push(info(id,'our'));
+  if(who==='creators'||who==='every')for(const p of CP())L.push(info(p.id,'cr'));
+  const f={new:x=>Date.parse(x.created)||0,views:x=>x.views,rate:x=>x.rate,save:x=>x.save}[rsort];return L.sort((a,b)=>f(b)-f(a))}
+// a creator post stands out when it gets 3x the views of a typical paid post
+function cmarks(){const A=CP(),s=A.map(p=>p.views||0).sort((x,y)=>x-y),mv=s[s.length>>1]||1,o={};
+  for(const p of A)o[p.id]={x:(p.views||0)/mv,tag:(p.views||0)>=3*mv?['Standout','hot']:['Sponsored','']};return o}
+const sel2=e=>(e.kind==='cr'?'c:':'')+e.id;
+function rcard(e,tag,v='results'){
+  const p=e.p,b=btn('','card'+(tag[1]==='hot'?' top glow':''),()=>go(v,v==='results'?sel2(e):e.id)),pic=el('span','pic');
+  if(e.thumb){const i=el('img');i.src=e.thumb;i.alt='';i.loading='lazy';i.onerror=()=>i.remove();pic.append(i)}
+  if(tag[0])pic.append(el('em',tag[1],tag[0]));
+  const hd=add(el('span','xh'),face(p),add(el('span'),el('b','',p.name||p.handle),el('small','',`@${p.handle} · ${ago(e.created)}`)));
+  const st=(k,n,v)=>{const x=el('span');x.title=n;x.setAttribute('aria-label',n+' '+v);x.innerHTML=ICON[k];x.append(el('b','',v));return x};
+  const q=e.kind==='our'?tot(quotes(e.id)):null;
+  return add(b,hd,el('p','',p.text||p.article||''),e.thumb?pic:tag[0]?el('small','cq dim',tag[0]):null,
+    e.kind==='cr'&&p.price?el('small','cq',`${usd(p.price)} · ${per1k(p.price,e.views)} per 1,000${p.launch?' · '+p.launch:''}`):null,
+    q&&q.n?el('small','cq',`+ ${q.n} creator quotes · ${big(q.v)} views`):null,
+    add(el('span','nums ic'),st('v','Views',big(e.views)),st('r','Views an hour',big(e.rate)),st('l','Likes',big(e.likes)),st('c','Replies',big(e.replies)),st('s','Saved',pct(e.save))))}
+function listResults(R){
+  const L=entries(),K=marks(),C=cmarks(),tg=e=>e.kind==='our'?K[e.id].tag:C[e.id].tag;
+  R.append(head({all:'Our posts',arcads_ai:'Arcads posts',rom1trs:'Romain posts',creators:'Creator posts',every:'All posts'}[who],L.length+' tracked'));
+  if(!L.length){R.append(el('p','lead','Nothing here yet.'));return}
+  if(mode==='grid'){const g=el('div','cards');for(const e of L)g.append(rcard(e,tg(e)));R.append(g);return}
+  for(const e of L){const t=tg(e),p=e.p,b=row('results',sel2(e),e.thumb,ttl2(p),`@${p.handle} · ${ago(e.created)} · ${big(e.rate)}/h · ${big(e.likes)} likes · ${e.replies} replies · ${pct(e.save)} saved`+(e.kind==='cr'&&p.price?` · ${usd(p.price)} · ${per1k(p.price,e.views)} per 1,000`:''),add(el('span','end'),el('b','',big(e.views)),el('div',t[1],t[0]||'views')));if(t[1]==='hot')b.classList.add('top');R.append(b)}
+}
+function mini(id,sub){const p=posts[id];return add(btn('','mini',()=>go('results',id)),thumb(p.thumb),add(el('span'),el('b','',ttl(id)),el('small','',sub)))}
+function cmini(p,sub){return add(btn('','mini',()=>go('results','c:'+p.id)),thumb(p.thumb),add(el('span'),el('b','','@'+p.handle),el('small','',sub)))}
+function sideResults(S){
+  const K=marks(),C=cmarks(),M=mine(),sec=t=>el('div','sec',t),say=(id,t)=>add(btn('','rem',()=>go('results',id)),el('b','',ttl(id)),el('span','',t));
+  add(S,sec('Views this month'),goalBar());sideCreators(S);S.append(sec('Outliers'));
+  const up=M.filter(i=>K[i].tag[1]==='hot').sort((a,b)=>K[b].x-K[a].x);
+  for(const i of up)S.append(mini(i,`Ours · ${K[i].x.toFixed(1)}x the usual pace · ${big(stat(i).views)} views`));
+  const cu=CP().filter(p=>C[p.id].tag[1]==='hot').sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,6);
+  for(const p of cu)S.append(cmini(p,`Sponsored · ${C[p.id].x.toFixed(1)}x a typical paid post · ${big(p.views)} views`+(p.price?` · ${per1k(p.price,p.views)} per 1,000`:'')));
+  if(!up.length&&!cu.length)S.append(el('p','meta','Nothing is beating its usual pace yet.'));
+  const weak=CP().filter(p=>p.price>=200&&p.views>0&&Date.now()-Date.parse(p.created)>48*36e5).sort((a,b)=>b.price/b.views-a.price/a.views).slice(0,4);
+  if(weak.length){S.append(sec('Paid, weak return'));for(const p of weak)S.append(cmini(p,`${usd(p.price)} for ${big(p.views)} views · ${per1k(p.price,p.views)} per 1,000`))}
+  const low=M.filter(i=>K[i].tag[0]==='Quiet');
+  if(low.length){S.append(sec('Our quiet posts'));for(const i of low)S.append(mini(i,`${K[i].x<.1?'Under 0.1':K[i].x.toFixed(1)}x the usual pace`))}
+  S.append(sec('Remarks'));
+  const top=f=>M.length?M.reduce((a,b)=>f(stat(b))>f(stat(a))?b:a):null,sv=top(s=>s.save),rp=top(s=>s.replies);
+  for(const i of M)if(K[i].tag[0]==='Growing')S.append(say(i,`Still gaining ${big(stat(i).rate)} views an hour, ${ago(posts[i].created).replace(' ago','')} in.`));
+  if(sv&&stat(sv).save>0)S.append(say(sv,`Saved by ${pct(stat(sv).save)} of viewers, our best rate.`));
+  if(rp&&stat(rp).replies>0)S.append(say(rp,`${stat(rp).replies} replies, the most talked about.`));
+  const H={};for(const i of M){const h=new Date(posts[i].created).toLocaleString('en-GB',{hour:'2-digit',hour12:false,timeZone:'Europe/London'});(H[h]??=[]).push(stat(i).views)}
+  const bh=Object.entries(H).filter(([,a])=>a.length>=2).map(([h,a])=>[h,a.reduce((x,y)=>x+y,0)/a.length,a.length]).sort((a,b)=>b[1]-a[1])[0];
+  if(bh)S.append(el('p','meta',`Best posting hour so far: ${bh[0]}:00 UK, ${big(bh[1])} views a post on average (${bh[2]} posts, a small sample).`));
+  const acc=[['arcads_ai','Arcads'],['rom1trs','Romain']].map(([h,t])=>{const a=M.filter(i=>posts[i].handle===h).map(i=>stat(i).views).sort((x,y)=>x-y);return a.length?`${t}: ${a.length} posts, typical post ${big(a[a.length>>1])} views.`:''}).filter(Boolean).join(' ');
+  if(acc)S.append(el('p','meta',acc));
+}
+function spark(id){const h=nums.posts[id]||[];if(h.length<3)return null;const t0=Date.parse(h[0][0]),t1=Date.parse(h[h.length-1][0]),m=Math.max(...h.map(r=>r[1]))||1,W=300,Hh=44;
+  const pts=h.map(r=>((Date.parse(r[0])-t0)/(t1-t0||1)*W).toFixed(1)+','+(Hh-2-r[1]/m*(Hh-6)).toFixed(1)).join(' ');
+  const d=el('div','spark');d.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" role="img" aria-label="Views over time"><polyline points="${pts}"/></svg>`;return add(el('div'),el('span','lab','Views since first reading'),d)}
+// backlog: posts marked "more like this". Kept on this device; "Copy for Claude" hands it over.
+const KEY2='xg-board',COLS=[['more','More like this'],['making','Making'],['done','Posted']];let board={},bv=0;
+// sync: with a GitHub key saved on this device, the board is kept in data/backlog.json in the private repo, so every device and Claude see the same one
+const GH='https://api.github.com/repos/unrealstudioai/x-growth/contents/data/backlog.json',TK='xg-gh';let sha=null,syncT=null,syncMsg='',seen={};
+const tok=()=>localStorage.getItem(TK)||'',sig=b=>[b.col,b.note,b.kind,b.at].join('|');
+const mark=()=>{for(const[i,b]of Object.entries(board)){if(seen[i]!==sig(b)){if(seen[i]!==undefined||!b.m)b.m=Date.now();seen[i]=sig(b)}}};
+const canon=o=>JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k].col,o[k].note||'',o[k].m||0]));
+const gh=(m,body)=>fetch(GH+(m==='GET'?'?ref=main&t='+Date.now():''),{method:m,headers:{Authorization:'Bearer '+tok(),Accept:'application/vnd.github+json'},body});
+async function sync(tries=2){
+  if(!tok())return;
+  try{
+    let remote={};const r=await gh('GET');
+    if(r.status===404)sha=null;else if(!r.ok)throw r.status;else{const j=await r.json();sha=j.sha;remote=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))))}
+    for(const[i,b]of Object.entries(remote)){const a=board[i];if(!a||(b.m||0)>(a.m||0)){board[i]=b;seen[i]=sig(b)}}
+    if(canon(board)!==canon(remote)){
+      const w=await gh('PUT',JSON.stringify({message:'Backlog update',branch:'main',sha:sha||undefined,content:btoa(unescape(encodeURIComponent(JSON.stringify(board,null,1))))}));
+      if((w.status===409||w.status===422)&&tries>0)return sync(tries-1);
+      if(!w.ok)throw w.status;sha=(await w.json()).content.sha}
+    localStorage.setItem(KEY2,JSON.stringify(board));syncMsg='Synced '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  }catch(e){syncMsg=e===401||e===403||e===404?'The key was refused. Check it has access to the x-growth repo.':'Sync failed, will try again'}
+  bv++;draw()}
+const saveBoard=()=>{mark();localStorage.setItem(KEY2,JSON.stringify(board));bv++;if(tok()){clearTimeout(syncT);syncT=setTimeout(sync,1200)}};
+const inBoard=id=>board[id]&&board[id].col!=='gone';
+function toast(t){const e=$('toast');($('dlg').open?$('dlg'):document.body).append(e);e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
+function moreBtn(id,kind){return btn(inBoard(id)?'In backlog \u2713':'More like this',inBoard(id)?'':'go',()=>{if(inBoard(id)){board[id].col='gone';toast('Removed from backlog')}else{board[id]={col:'more',kind,note:(board[id]||{}).note||'',at:new Date().toISOString()};toast('Added to backlog')}saveBoard();draw()})}
+const item=id=>{const k=board[id].kind,p=k==='cr'?cposts[id]:posts[id];return p?{p,k,v:k==='cr'?(p.views||0):(stat(id)?stat(id).views:0)}:null};
+function listBacklog(R){
+  const ids=Object.keys(board).filter(i=>inBoard(i)&&item(i)),bar=el('div','chips');
+  const cp=btn('Copy for Claude','cta',async()=>{const txt=ids.map(i=>{const b=board[i],x=item(i);return `[${COLS.find(c=>c[0]===b.col)[1]}] https://x.com/${x.p.handle}/status/${i} · @${x.p.handle} · ${big(x.v)} views${b.note?' · note: '+b.note:''}`}).join('\n');try{await navigator.clipboard.writeText('X Growth backlog\n'+txt);toast('Copied')}catch{toast('Could not copy')}});
+  add(bar,el('span','lead2',`${ids.length} saved${tok()?'':' on this device only'}. Open any post and press "More like this" to add one. Drag a card to move it.`),ids.length?cp:null);
+  if(tok())add(bar,el('span','lead2',syncMsg||'Sync is on'),btn('Sync now','',()=>{syncMsg='Syncing';draw();sync()}),btn('Turn sync off','',()=>{localStorage.removeItem(TK);syncMsg='';bv++;draw()}));
+  else{const k=el('input');k.type='password';k.placeholder='GitHub key for the x-growth repo';k.setAttribute('aria-label','GitHub key');k.autocomplete='off';k.className='key';
+    add(bar,k,btn('Turn on sync','',()=>{const v=k.value.trim();if(!v)return toast('Paste the key first');localStorage.setItem(TK,v);syncMsg='Syncing';bv++;draw();sync()}))}
+  R.append(bar);
+  const g=el('div','kan');
+  COLS.forEach(([c,name],ci)=>{const col=el('div','kcol'),L=ids.filter(i=>board[i].col===c).sort((a,b)=>board[b].at.localeCompare(board[a].at));
+    col.append(head(name,String(L.length)));
+    col.ondragover=e=>{e.preventDefault();col.classList.add('over')};col.ondragleave=()=>col.classList.remove('over');
+    col.ondrop=e=>{e.preventDefault();const i=e.dataTransfer.getData('text/plain');if(board[i]){board[i].col=c;saveBoard();draw()}};
+    for(const i of L){const b=board[i],x=item(i),card=el('div','kcard');card.draggable=true;card.ondragstart=e=>e.dataTransfer.setData('text/plain',i);
+      const t=el('input');t.value=b.note||'';t.placeholder='What to take from it';t.setAttribute('aria-label','Note');t.onchange=()=>{b.note=t.value.trim();saveBoard()};
+      const mv=(d,l,n)=>{const m=btn(l,'',()=>{b.col=COLS[ci+d][0];saveBoard();draw()});m.setAttribute('aria-label',n);return m};
+      add(card,add(el('div','who'),thumb(x.p.thumb),add(el('span'),el('b','','@'+x.p.handle+(x.k==='cr'?' · sponsored':'')),el('small','',big(x.v)+' views · '+ago(x.p.created)))),el('p','',ttl2(x.p)),t,
+        add(el('div','kacts'),ci>0?mv(-1,'\u2190','Move left'):null,ci<COLS.length-1?mv(1,'\u2192','Move right'):null,btn('Open','',()=>go('results',(x.k==='cr'?'c:':'')+i)),btn('Remove','',()=>{b.col='gone';saveBoard();draw()})));
+      col.append(card)}
+    if(!L.length)col.append(el('p','meta','Nothing here yet.'));
+    g.append(col)});
+  R.append(g);
+}
+function xPost(S,id){
+  const p=posts[id],s=stat(id),h=nums.posts[id],a=h?h[h.length-1]:[],link=xurl({...p,id});
+  const sub=el('small');sub.append(out('@'+p.handle,link),' · '+big(p.followers||0)+' followers');
+  add(S,add(el('div','xh'),face(p),add(el('div'),el('b','',p.name||p.handle),sub)),p.text?el('p','xt',p.text):null,video(p,id));
+  const d=new Date(p.created);S.append(el('p','xd',d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+' · '+d.toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'})+' · '+big(s?s.views:0)+' Views'));
+  const bar=el('div','xs');for(const[n,v]of[['Replies',a[5]],['Reposts',a[4]],['Likes',a[2]],['Bookmarks',a[3]]])bar.append(add(el('span'),el('b','',big(v||0)),' '+n));S.append(bar);
+  add(S,spark(id));
+  if(s){const n=el('div','nums');for(const[k,v]of[[s.now?'views an hour now':'views an hour so far',big(s.rate)],['liked',pct(s.like)],['saved',pct(s.save)]])n.append(add(el('span'),el('b','',String(v)),' '+k));S.append(n)}
+  if(p.version)add(S,el('span','lab','Our version'),el('p','',p.version));
+  if(p.why)add(S,el('span','lab',p.ours?'Notes':'Why it worked'),el('p','',p.why));
+  S.append(add(el('div','acts'),moreBtn(id,'our'),out('Open on X',link)));
+  const q=quotes(id);if(q.length){const d=el('div','cq-list');clist(d,q,'Creator quotes of this post');S.append(d)}
+}
+// paid creator posts (from CreatorDB), tied to ours by quote or by launch
+const OURS=['arcads_ai','rom1trs'],usd=n=>'$'+Math.round(n).toLocaleString('en-US'),per1k=(s,v)=>v?'$'+(s/v*1000).toFixed(2):'\u2013';
+const CP=()=>Object.entries(cposts).map(([id,p])=>({id,...p})).filter(p=>p.handle&&!OURS.includes(p.handle.toLowerCase()));
+const quotes=id=>CP().filter(p=>p.quoted===id);
+const tot=a=>({n:a.length,v:a.reduce((s,p)=>s+(p.views||0),0),s:a.reduce((x,p)=>x+(p.price||0),0)});
+function sideCreators(S){
+  const A=CP();if(!A.length)return;const mon=today().slice(0,7),M=A.filter(p=>(p.created||'').slice(0,7)===mon),t=tot(M),sec=x=>el('div','sec',x);
+  S.append(sec('Creator posts'),el('p','meta',`${t.n} paid posts this month added ${big(t.v)} views for ${usd(t.s)}, ${per1k(t.s,t.v)} per 1,000.`));
+  const G={},late=a=>Math.max(...a.map(p=>Date.parse(p.created)||0));for(const p of A)(G[p.launch||'No launch']??=[]).push(p);
+  for(const[k,a]of Object.entries(G).sort((x,y)=>late(y[1])-late(x[1]))){const g=tot(a);
+    S.append(add(btn('','rem',()=>go('results','launch:'+encodeURIComponent(k))),el('b','',k),el('span','',`${g.n} posts \u00b7 ${big(g.v)} views \u00b7 ${usd(g.s)} \u00b7 ${per1k(g.s,g.v)} per 1,000`)))}
+  const H={};for(const p of M){const h=H[p.handle]??={v:0,s:0,n:0};h.v+=p.views||0;h.s+=p.price||0;h.n++}
+  const best=Object.entries(H).filter(([,h])=>h.s>0&&h.v>0).sort((a,b)=>a[1].s/a[1].v-b[1].s/b[1].v).slice(0,5);
+  if(best.length){S.append(sec('Best value creators'));for(const[h,x]of best)S.append(add(el('p','rem'),el('b','','@'+h),el('span','',`${big(x.v)} views for ${usd(x.s)} \u00b7 ${per1k(x.s,x.v)} per 1,000 \u00b7 ${x.n} post${x.n>1?'s':''}`)))}
+}
+function crow(p){const r=btn('','crow',()=>go('results','c:'+p.id)),sub=el('small','',`@${p.handle} · ${big(p.followers||0)} followers`+(p.price?` · ${usd(p.price)} · ${per1k(p.price,p.views)} per 1,000`:''));
+  return add(r,face(p),add(el('span'),el('b','',ttl2(p)||'(no text)'),sub),add(el('span','end'),el('b','',big(p.views||0)),el('div','','views')))}
+function cPost(S,id){
+  const p={...cposts[id],id},v=p.views||0,link=xurl(p),sub=el('small');sub.append(out('@'+p.handle,link),' · '+big(p.followers||0)+' followers');
+  add(S,add(el('div','xh'),face(p),add(el('div'),el('b','',p.name||p.handle),sub)),p.text?el('p','xt',p.text):null,video(p,id));
+  const d=new Date(p.created);S.append(el('p','xd',d.toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'})+' · '+big(v)+' Views · sponsored'));
+  const bar=el('div','xs');for(const[n,x]of[['Replies',p.replies],['Reposts',p.reposts],['Likes',p.likes],['Bookmarks',p.saves]])bar.append(add(el('span'),el('b','',big(x||0)),' '+n));S.append(bar);
+  const n=el('div','nums');for(const[k,x]of[['fee',usd(p.price||0)],['per 1,000 views',per1k(p.price||0,v)],['views per follower',p.followers?(v/p.followers).toFixed(2):'\u2013'],['launch',p.launch||'none']])n.append(add(el('span'),el('b','',String(x)),' '+k));S.append(n);
+  if(p.quoted&&posts[p.quoted]){const a=el('a','',ttl(p.quoted));a.href='#results/'+p.quoted;S.append(add(el('p','meta'),'Quotes our post: ',a))}
+  if(p.gone)S.append(el('p','meta','This post could not be read on the last run. It may have been deleted.'));
+  S.append(add(el('div','acts'),moreBtn(id,'cr'),out('Open on X',link)));
+}
+function clist(S,a,title){const t=tot(a);add(S,el('h3','',title),el('p','meta',`${t.n} creator posts · ${big(t.v)} views · ${usd(t.s)} · ${per1k(t.s,t.v)} per 1,000`));
+  // our own posts that these creators quoted: what we got, and what the quotes added on top
+  const mineQ=[...new Set(a.map(p=>p.quoted).filter(i=>i&&posts[i]&&posts[i].ours&&stat(i)))];
+  for(const i of mineQ){const q=tot(a.filter(p=>p.quoted===i)),v=stat(i).views;
+    S.append(add(btn('','mini',()=>go('results',i)),thumb(posts[i].thumb),add(el('span'),el('b','','Our post: '+ttl(i)),el('small','',`${big(v)} views · ${q.n} quotes added ${big(q.v)} (${v?Math.round(100*q.v/v):0}% on top) for ${usd(q.s)}`))))}
+  for(const p of [...a].sort((x,y)=>(y.views||0)-(x.views||0)))S.append(crow(p))}
+function kpis(){
+  const M=mine(),old=Date.now()-30*864e5,v=M.filter(i=>Date.parse(posts[i].created)>old).reduce((n,i)=>n+stat(i).views,0),mon=today().slice(0,7),t=tot(CP().filter(p=>(p.created||'').slice(0,7)===mon));
+  const week=M.filter(i=>Date.parse(posts[i].created)>Date.now()-7*864e5).length,best=Math.max(0,...M.map(i=>stat(i).save));
+  $('kpis').replaceChildren(...[[big(v),'our views, 30 days'],[big(t.v),`creator views, ${t.n} paid posts this month`],[big(v+t.v),'combined reach'],[per1k(t.s,t.v),`per 1,000 creator views, ${usd(t.s)} spent`],[week,'our posts this week'],[pct(best),'saved on our best post']].map(([a,b])=>add(el('div'),el('b','',String(a)),el('span','',b))));
+}
+let shown='';
+function draw(){
+  if(!ready)return;kpis();
+  const d=new Date(nums.updated);$('when').textContent='Numbers from '+(iso(d)===today()?'':d.toLocaleDateString([],{day:'numeric',month:'short'})+' ')+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===view));
+  const C=$('chips');C.replaceChildren();
+  const chip=(k,n,on,f)=>{const b=btn(n,'',()=>{f(k);draw()});b.setAttribute('aria-pressed',on);C.append(b)};
+  if(view==='today')for(const[k,n]of[['all','All'],...launches.filter(l=>l.active).sort((a,b)=>b.day.localeCompare(a.day)).map(l=>[l.id,l.name])])chip(k,n,pick===k,x=>pick=x);
+  if(view==='radar')for(const k of['all',...new Set(Object.values(posts).filter(p=>!p.ours).map(p=>p.topic).filter(Boolean))])chip(k,k==='all'?'All topics':k,topic===k,x=>topic=x);
+  if(view==='results'){for(const[k,n]of[['all','Ours'],['arcads_ai','Arcads'],['rom1trs','Romain'],['creators','Creators'],['every','Everything']])chip(k,n,who===k,x=>who=x);const sp=el('span');sp.style.marginLeft='auto';C.append(sp);for(const[k,n]of[['new','Newest'],['views','Most views'],['rate','Fastest'],['save','Most saved']])chip(k,n,rsort===k,x=>rsort=x);C.append(el('span','sep'));for(const[k,n]of[['grid','Grid'],['list','List']])chip(k,n,mode===k,x=>mode=x)}
+  C.hidden=view==='backlog';$('main').classList.toggle('wide',view==='backlog');
+  const R=document.createDocumentFragment();({today:listToday,radar:listRadar,results:listResults,backlog:listBacklog})[view](R);$('rows').replaceChildren(R);
+  const wide=innerWidth>820;if(!sel&&wide&&view!=='results'){const f=$('rows').querySelector('.row');if(f){sel=f.dataset.id;f.setAttribute('aria-current',true)}}
+  const idea=view==='today'&&ideas.find(x=>x.id===sel),post=view!=='today'&&posts[sel];
+  const res=view==='results',D=$('dlg');$('main').classList.toggle('res',res);$('wrap').classList.toggle('open',!res&&!!(idea||post));
+  const lau=res&&sel&&sel.startsWith('launch:')?decodeURIComponent(sel.slice(7)):null,cid=res&&sel&&sel.startsWith('c:')&&cposts[sel.slice(2)]?sel.slice(2):null;
+  if(!(res&&(post||lau||cid))&&D.open)D.close();
+  const key=JSON.stringify([view,sel,nums.updated,bv]);if(key===shown)return;shown=key;
+  const S=$('side');S.replaceChildren();
+  if(res){sideResults(S);if(post||lau||cid){const B=$('dlg-body');B.replaceChildren();if(post)xPost(B,sel);else if(cid)cPost(B,cid);else clist(B,CP().filter(p=>(p.launch||'No launch')===lau),lau);if(!D.open){D.showModal();D.scrollTop=0}}return}
+  const b=btn('Back','',()=>go(view));b.id='back';S.append(b);
+  if(idea)sideIdea(S,idea);else if(post)sidePost(S,sel);else S.append(el('p','meta',view==='today'?'Pick a post to see the text.':'Pick a post to watch it.'));
+}
+function route(){const[v,id]=location.hash.slice(1).split('/');view=['today','radar','results','backlog'].includes(v)?v:'results';sel=id||null;draw();if(innerWidth<=820)scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+addEventListener('hashchange',route);
+$('rows').addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}});
+$('dlg').addEventListener('close',()=>{$('dlg-body').replaceChildren();if(view==='results'&&sel)go('results')});
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('dlg-x').onclick=()=>$('dlg').close();
+
+// background: a dot grid lit by a few slow patches
+{const c=$('dots'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)');let W,H,last=0;
+const size=()=>{W=innerWidth;H=innerHeight;c.width=W;c.height=H;paint(last)};
+const noise=(i,j)=>{const s=Math.sin(i*127.1+j*311.7)*43758.5453;return s-Math.floor(s)};
+function paint(t){x.fillStyle='#000';x.fillRect(0,0,W,H);const s=t/1000,G=11,B=[[.15,.12,.34,.05,0],[.85,.3,.4,.04,2],[.45,.85,.42,.035,4],[.95,.95,.3,.06,1]].map(([a,b,r,v,o])=>[(a+.09*Math.sin(s*v*2+o))*W,(b+.1*Math.cos(s*v*1.7+o))*H,r*Math.max(W,H)*.75]);
+  for(const[p,q,r]of B){const g=x.createRadialGradient(p,q,0,p,q,r);g.addColorStop(0,'rgba(42,42,46,.55)');g.addColorStop(.6,'rgba(28,28,31,.25)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(p-r,q-r,2*r,2*r)}
+  for(let j=0,y=5;y<H;j++,y+=G)for(let i=0,X=5;X<W;i++,X+=G){let a=0;for(const[p,q,r]of B){const d=Math.hypot(X-p,y-q)/r;if(d<1)a+=(1-d)*(1-d)}
+    if(a<.03)continue;const n=noise(i,j),m=noise(i>>2,j>>2);a*=(.25+.75*m)*(.45+.55*Math.sin(s*(.5+n)+n*6.3)**2);if(a<.03)continue;
+    x.fillStyle=`rgba(255,${n>.93?150:245},${n>.93?200:255},${Math.min(.9,a*1.9)})`;const z=1.2+n*1.6;x.fillRect(X,y,z,z)}}
+const tick=t=>{if(!document.hidden&&t-last>85){last=t;paint(t)}if(!still.matches)requestAnimationFrame(tick)};
+size();addEventListener('resize',size);still.addEventListener('change',()=>requestAnimationFrame(tick));requestAnimationFrame(tick)}
+
+// lock: data.enc = 16 byte salt, 12 byte iv, then AES-GCM of the gzipped data. The key comes from the password.
+const KEY='xg-key',b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let box;
+async function derive(pw){
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:box.slice(0,16),iterations:600000,hash:'SHA-256'},k,256))}
+async function open(raw){
+  const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:box.slice(16,28)},k,box.slice(28));
+  const text=await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  const D=JSON.parse(text);posts=D.posts;nums={updated:D.updated,posts:D.numbers};ideas=D.ideas||[];launches=D.launches||[];cposts=D.creators||{};try{board={...(D.backlog||{}),...JSON.parse(localStorage.getItem(KEY2)||'{}')}}catch{board=D.backlog||{}}for(const[i,b]of Object.entries(board))seen[i]=sig(b);sync();
+  ready=true;$('gate').hidden=true;$('wrap').hidden=false;route()}
+$('gate').onsubmit=async e=>{e.preventDefault();$('gate-msg').textContent='Opening';
+  try{const raw=await derive($('pw').value);await open(raw);if($('keep').checked)localStorage.setItem(KEY,b64(raw));$('pw').value=''}
+  catch{$('gate-msg').textContent='Wrong password'}};
+$('out').onclick=()=>{localStorage.removeItem(KEY);localStorage.removeItem(TK);location.reload()};
+addEventListener('focus',()=>{if(ready&&tok())sync()});
+try{
+  const r=await fetch('data.enc',{cache:'no-store'});if(!r.ok)throw 0;box=new Uint8Array(await r.arrayBuffer());
+  const saved=localStorage.getItem(KEY);
+  try{if(!saved)throw 0;await open(unb(saved))}catch{localStorage.removeItem(KEY);$('gate').hidden=false;$('pw').focus()}
+}catch{$('gate').hidden=false;$('gate-msg').textContent='Could not load the data. Try again in a minute.'}
+</script>
+</body>
+</html>
